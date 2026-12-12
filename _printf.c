@@ -33,7 +33,8 @@ int _printf(const char *format, ...){
 	
 		if(format[position] == '\0'){
 		
-			break;
+			va_end(args);
+			return(-1);
 		}	
 		
 		if(format[position] == 'c'){
