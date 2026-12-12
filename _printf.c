@@ -72,10 +72,10 @@ int _printf(const char *format, ...){
 			count++;
 		}
 
-		else {
-
-
-
+		else{
+			write(1, "%", 1);
+    			write(1, &format[position], 1);
+    			count += 2;
 		}
 
 	
