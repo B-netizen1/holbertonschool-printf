@@ -9,8 +9,8 @@ int _printf(const char *format, ...){
 	int count, position;
 	va_list args;
 
-	if(format == NULL){
-                return (-2);
+	if (format == NULL){
+                return (-1);
         }
 
 	count = 0;
@@ -50,7 +50,7 @@ int _printf(const char *format, ...){
 
 			string = va_arg(args, char *);
 			if(string == NULL){
-				string  = "(null";
+				string  = "(null)";
 			}
 
 			i = 0;
@@ -84,6 +84,6 @@ int _printf(const char *format, ...){
 	}
 
 	va_end(args);
-	return (0);
+	return (count);
 
 }
