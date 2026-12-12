@@ -20,7 +20,7 @@ int _printf(const char *format, ...){
 
 	while (format[position] != '\0'){
 	
-		if(format[position] != '%'){
+		if (format[position] != '%'){
 		write(1, &format[position], 1);
 		position++;
 		count++;
@@ -31,26 +31,26 @@ int _printf(const char *format, ...){
 		
 		position++;
 	
-		if(format[position] == '\0'){
+		if (format[position] == '\0'){
 		
 			va_end(args);
 			return(-1);
 		}	
 		
-		if(format[position] == 'c'){
+		if (format[position] == 'c'){
 
 			char character;
 			character = (char)va_arg(args, int);
 			write(1, &character, 1);
 			count++;
 		}
-		else if(format[position] == 's'){
+		else if (format[position] == 's'){
 			
 			char *string;
 			int i;
 
 			string = va_arg(args, char *);
-			if(string == NULL){
+			if (string == NULL){
 				string  = "(null)";
 			}
 
@@ -65,8 +65,13 @@ int _printf(const char *format, ...){
 
 
 		}
-
-		else if(format[position] == '%'){
+		else if (format[position] == 'd' || format[position] == 'i')
+		{
+    		
+			int number;
+			number = va_arg(args, int);
+		}			
+		else if (format[position] == '%'){
 			
 			write(1, "%", 1);
 			count++;
