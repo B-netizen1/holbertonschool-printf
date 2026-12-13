@@ -70,6 +70,7 @@ int _printf(const char *format, ...){
     		
 			int number;
 			number = va_arg(args, int);
+			count += print_number(number);
 		}			
 		else if (format[position] == '%'){
 			
